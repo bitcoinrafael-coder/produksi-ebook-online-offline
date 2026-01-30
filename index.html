@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rafael Knowledge Factory</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1d368a;
+      --secondary: #f59e0b;
+      --light: #f8fafc;
+      --dark: #0f172a;
+      --success: #10b981;
+      --border: #cbd5e1;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero-statement {
+      background: var(--success);
+      color: white;
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.75rem 1.5rem;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--primary);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .steps {
+      counter-reset: step-counter;
+      list-style: none;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .steps li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: var(--primary);
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      font-weight: bold;
+    }
+
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      font-family: monospace;
+      margin: 1rem 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .btn-success:hover {
+      background: #0da271;
+    }
+
+    .preview-section {
+      background: #f1f5f9;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      margin: 1.5rem 0;
+    }
+
+    .preview-title {
+      font-weight: bold;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .folder-structure {
+      font-family: monospace;
+      white-space: pre;
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--dark);
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .tabs {
+        flex-direction: column;
+      }
+      .tab-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚓ Rafael Knowledge Factory</h1>
+    <p class="subtitle">Sistem Produksi Ebook Online & Offline untuk Dunia Maritim</p>
+  </header>
+
+  <div class="hero-statement">
+    JAWABAN TEGAS: BISA. Dan itu malah jalur paling cerdas.
+  </div>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="overview">Overview Sistem</button>
+      <button class="tab-btn" data-tab="online">Mode Online (Cloud)</button>
+      <button class="tab-btn" data-tab="offline">Mode Offline (Lokal)</button>
+      <button class="tab-btn" data-tab="structure">Struktur Folder</button>
+    </div>
+
+    <!-- Overview Tab -->
+    <div class="tab-content active" id="overview">
+      <div class="card">
+        <h2>🚢 Konsep Besar Sistem</h2>
+        <p>Kamu membangun <strong>1 dashboard interaktif</strong> dengan dua jalur produksi:</p>
+        <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+          <li><strong>🌐 MODE ONLINE:</strong> Data masuk ke Google Sheet, Google Doc, dan Google Drive</li>
+          <li><strong>💽 MODE OFFLINE:</strong> Data disimpan langsung ke drive lokal (E:\RAFAEL_FACTORY\...)</li>
+        </ul>
+        <p style="margin-top: 1rem;">Satu form, dua jalur produksi — seperti mesin kapal dengan satu control panel dan banyak output!</p>
+      </div>
+
+      <div class="card">
+        <h2>🧠 Alur Sistem</h2>
+        <p><strong>Online Flow:</strong> Form → Website → Google Sheet/Doc/Drive</p>
+        <p><strong>Offline Flow:</strong> Form → Website Offline → File .txt/.csv di Drive E:</p>
+      </div>
+    </div>
+
+    <!-- Online Tab -->
+    <div class="tab-content" id="online">
+      <div class="card">
+        <h2>✅ Langkah 1: Siapkan Google Sheet (Database)</h2>
+        <ol class="steps">
+          <li>Buka Google Sheet dan buat kolom: Tanggal, Judul Ebook, Target, Outline, Status</li>
+          <li>Klik <strong>Extensions → Apps Script</strong></li>
+          <li>Salin script berikut ke editor Apps Script:</li>
+        </ol>
+        <div class="code-block">
+function doPost(e) {
+  var sheet = SpreadsheetApp.openById("ID_SHEET_KAMU").getSheetByName("Sheet1");
+  var data = JSON.parse(e.postData.contents);
+
+  sheet.appendRow([
+    new Date(),
+    data.judul,
+    data.target,
+    data.outline,
+    data.status
+  ]);
+
+  var doc = DocumentApp.create("EBOOK - " + data.judul);
+  doc.getBody().appendParagraph("Judul: " + data.judul);
+  doc.getBody().appendParagraph("Target: " + data.target);
+  doc.getBody().appendParagraph("Outline:\n" + data.outline);
+
+  return ContentService.createTextOutput("SUKSES");
+}
+        </div>
+        <p>Lalu: <strong>Deploy → New deployment → Web App</strong> dengan akses: <em>Anyone</em></p>
+      </div>
+
+      <div class="card">
+        <h2>✅ Langkah 2: Hubungkan Website ke Google</h2>
+        <p>Tambahkan kode berikut di tombol SIMPAN website Anda:</p>
+        <div class="code-block">
+fetch("LINK_WEBAPP_KAMU", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    judul: judul,
+    target: target,
+    outline: outline,
+    status: status
+  })
+})
+.then(res => res.text())
+.then(data => alert("Produksi tersimpan ke cloud ⚓"));
+        </div>
+        <p><strong>➡ Hasil:</strong> Google Sheet bertambah baris, Google Doc baru tercipta, dan file otomatis masuk Google Drive!</p>
+      </div>
+
+      <div class="preview-section">
+        <div class="preview-title">🔍 Preview Proses Online</div>
+        <p>1. User klik "📘 Produksi Ebook"</p>
+        <p>2. Isi form popup dengan judul, target, dan outline</p>
+        <p>3. Klik "SIMPAN" → sistem mengirim data ke Google Apps Script</p>
+        <p>4. Google Sheet update database, Google Doc dibuat otomatis, file arsip masuk Drive</p>
+      </div>
+    </div>
+
+    <!-- Offline Tab -->
+    <div class="tab-content" id="offline">
+      <div class="card">
+        <h2>🔹 Opsi Paling Mudah (100% Aman & Cepat)</h2>
+        <p>Form website → generate file → user download → simpan ke Drive E:</p>
+        <ol class="steps">
+          <li>User isi form di website offline (buka file index.html tanpa internet)</li>
+          <li>Klik tombol "SIMPAN"</li>
+          <li>Sistem otomatis download file .txt ke folder default browser</li>
+          <li>Atur browser agar default download ke <code>E:\RAFAEL_FACTORY\PRODUKSI_EBOOK\</code></li>
+        </ol>
+        <p>Script JavaScript untuk implementasi:</p>
+        <div class="code-block">
+function simpanOffline() {
+  let judul = document.getElementById('judul').value;
+  let target = document.getElementById('target').value;
+  let outline = document.getElementById('outline').value;
+  
+  let data = `JUDUL: ${judul}\nTARGET: ${target}\nOUTLINE:\n${outline}`;
+  let blob = new Blob([data], {type: "text/plain"});
+  let link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "ebook-"+judul.replace(/[^a-z0-9]/gi, '_').toLowerCase()+".txt";
+  link.click();
+}
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔹 Opsi Level Lanjutan (Otomatisasi Penuh)</h2>
+        <p>Jika ingin benar-benar otomatis (tanpa klik download):</p>
+        <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+          <li>Buat server lokal kecil dengan Python/Node.js</li>
+          <li>Website kirim data ke server lokal via fetch()</li>
+          <li>Server lokal simpan file langsung ke <code>E:\RAFAEL_FACTORY\...</code></li>
+        </ul>
+        <p><em>Catatan: Ini memerlukan izin admin dan setup tambahan, cocok untuk lingkungan terkontrol seperti kampus/laboratorium.</em></p>
+      </div>
+
+      <div class="preview-section">
+        <div class="preview-title">🔍 Preview Proses Offline</div>
+        <p>1. Buka file <code>index.html</code> di laptop (tanpa internet)</p>
+        <p>2. Isi form produksi ebook</p>
+        <p>3. Klik "SIMPAN" → file .txt otomatis terdownload</p>
+        <p>4. File tersimpan di <code>E:\RAFAEL_FACTORY\PRODUKSI_EBOOK\</code></p>
+        <p>5. Pabrik tetap jalan walau kapal di tengah laut! 😎⚓</p>
+      </div>
+    </div>
+
+    <!-- Structure Tab -->
+    <div class="tab-content" id="structure">
+      <div class="card">
+        <h2>🏗️ Struktur Folder Rekomendasi</h2>
+        <p>Organisasi folder yang rapi untuk sistem produksi pengetahuan:</p>
+        <div class="folder-structure">
+E:\RAFAEL_FACTORY\
+│
+├── PRODUKSI_EBOOK\
+│   ├── draft\
+│   ├── editing\
+│   └── final\
+│
+├── MODUL_PEMBELAJARAN\
+│
+├── PMS_KNOWLEDGE\
+│
+└── DATABASE_PRODUKSI
+        </div>
+        <p style="margin-top: 1rem;">Setiap file dari dashboard akan masuk ke struktur ini — seperti workshop digital yang terorganisir!</p>
+      </div>
+
+      <div class="card">
+        <h2>🎓 Contoh Implementasi di Dunia Maritim</h2>
+        <p>Sistem ini bisa digunakan untuk berbagai kebutuhan:</p>
+        <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+          <li>📘 Produksi ebook pelatihan pelaut</li>
+          <li>🛠 Log trouble mesin kapal</li>
+          <li>🎓 Modul pembelajaran taruna</li>
+          <li>📊 Evaluasi kompetensi</li>
+          <li>📋 PMS (Planned Maintenance System) knowledge log</li>
+        </ul>
+        <p style="margin-top: 1rem;"><strong>Semua data:</strong> online masuk Google, offline masuk Drive E!</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>⚓ Rafael Knowledge Factory v1.0 — Pondasi Startup Edukasi Pelaut</p>
+    <p>Kecil di layar. Besar di masa depan.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active class from all buttons and contents
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        
+        // Add active class to clicked button
+        button.classList.add('active');
+        
+        // Show corresponding content
+        const tabId = button.getAttribute('data-tab');
+        document.getElementById(tabId).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
+
